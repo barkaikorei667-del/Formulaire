@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<form method="POST" id="form">
+    <div class="container">
+        <p>Nom</p>
+        <input type="text" id="nom" required> 
+        
+
+        <p>Prénom</p>
+        <input type="text" id="prenom" required>
+
+        <p>Email</p>
+        <input type="email" id="email" required>
+
+        <p>Téléphone</p>
+        <input type="text" id="phone" required>
+
+        <p>Mot de passe</p>
+        <input type="password" id="password" required><br><br>
+
+        <button type="submit">Envoyer</button>
+    </div>
+</form>
+
+<script>
+    let form = document.getElementById("form");
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        let phone = document.getElementById("phone").value;
+        let password = document.getElementById("password").value;
+
+        // Vérification mot de passe
+        if (password.length < 8) {
+            alert("Le mot de passe doit contenir au moins 8 caractères.");
+            return;
+        }
+       // Regex pour téléphone : commence par 77 ou 78 et 9 chiffres au total  
+         let phoneRegex = /^(77|78)\d{7}$/;
+         if (!phoneRegex.test(phone)) {
+            alert("Le numéro de téléphone doit commencer par 77 ou 78 et contenir 9 chiffres.");
+            return;
+        }
+        
+
+        alert("formulaire envoyé avec succès");
+    });
+</script>
+
+</body>
+</html>
